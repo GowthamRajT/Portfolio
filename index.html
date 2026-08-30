@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#020818">
+<meta name="theme-color" content="#1e1035">
 <title>Gowtham Raj T - Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +25,8 @@
 html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
 body{
   min-height:100vh;
-  background:var(--bg);
-  color:var(--text);
+  background:#1e1035;
+  color:#f3e8ff;
   font-family:'Montserrat',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   line-height:1.65;
   overflow-x:hidden;
@@ -34,7 +34,7 @@ body{
 a{color:inherit}
 strong{color:var(--accent)}
 
-#cosmos{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+#cosmos{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;background:#1e1035}
 .scanlines{display:none}
 #pointerGlow{
   display:none;
@@ -144,7 +144,6 @@ nav{
 .nav-links a:hover::after,.nav-links a:focus-visible::after{width:100%}
 
 section{position:relative;z-index:1;padding:clamp(4rem,8vw,6rem) clamp(1rem,4vw,2rem);scroll-margin-top:var(--nav-h)}
-section:not(#hero){content-visibility:auto;contain-intrinsic-size:820px}
 .container{width:min(1100px,100%);margin:0 auto}
 .section-header{text-align:center;margin-bottom:clamp(2.3rem,6vw,4rem)}
 .section-tag{
@@ -168,7 +167,7 @@ section:not(#hero){content-visibility:auto;contain-intrinsic-size:820px}
 }
 .section-line{width:80px;height:1px;margin:1.5rem auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
 .section-note{margin-top:1rem;color:var(--muted);font-family:'Share Tech Mono',monospace;font-size:.75rem;letter-spacing:2px}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
 #hero{
@@ -356,41 +355,95 @@ section:not(#hero){content-visibility:auto;contain-intrinsic-size:820px}
 }
 .pill{padding:.35rem 1rem;font-size:.78rem}
 
-.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;max-width:920px;margin:0 auto}
 .proj-card{position:relative;overflow:hidden;padding:clamp(1.35rem,4vw,2rem)}
 .pnum{position:absolute;top:.75rem;right:1rem;color:rgba(243,232,255,.06);font-family:'Cinzel',serif;font-size:3.2rem;font-weight:800;line-height:1}
 .ptag{display:inline-block;margin-bottom:.9rem;padding:.28rem .75rem;border:1px solid rgba(239,68,68,.3);border-radius:999px;background:rgba(239,68,68,.1);color:var(--accent2);font-family:'Share Tech Mono',monospace;font-size:.62rem;letter-spacing:2px}
-.ptitle{margin-bottom:.75rem;font-family:'Cinzel',serif;font-size:clamp(1.05rem,3vw,1.18rem);font-weight:700;line-height:1.4}
+.ptitle{margin-bottom:.75rem;font-family:'Cinzel',serif;font-size:clamp(1.05rem,3vw,1.18rem);font-weight:700;line-height:1.4;color:var(--text)}
 .pdesc{margin-bottom:1.35rem;color:var(--muted);font-size:.95rem;line-height:1.75;font-weight:400}
 .ptech{display:flex;flex-wrap:wrap;gap:.45rem}
 .tpill{padding:.2rem .65rem;font-size:.68rem}
 
-.globe-wrap{
+.coverflow-wrap{
   position:relative;
-  width:min(600px,88vw);
-  aspect-ratio:1;
+  width:100%;
+  max-width:960px;
+  height:380px;
   margin:0 auto;
-  cursor:grab;
-  touch-action:none;
+  perspective:1100px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  touch-action:pan-y;
+  user-select:none;
 }
-.globe-wrap:active{cursor:grabbing}
-#certGlobe{width:100%;height:100%;display:block}
-.cert-tip{
-  position:fixed;
-  z-index:200;
-  display:none;
-  max-width:min(240px,82vw);
-  padding:.75rem 1rem;
-  border:1px solid var(--accent);
-  border-radius:8px;
-  background:rgba(30,16,53,.96);
-  color:var(--text);
-  pointer-events:none;
-  box-shadow:0 10px 28px rgba(0,0,0,.4);
-  font-family:'Share Tech Mono',monospace;
-  font-size:.78rem;
+.cf-stage{
+  position:relative;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transform-style:preserve-3d;
 }
-.tip-label{display:block;margin-bottom:.2rem;color:var(--accent);font-size:.62rem;letter-spacing:2px}
+.cf-card{
+  position:absolute;
+  width:min(320px, 78vw);
+  height:310px;
+  padding:1.5rem;
+  border-radius:14px;
+  background:rgba(42,22,74,.88);
+  backdrop-filter:blur(16px);
+  border:1px solid var(--gb);
+  box-shadow:0 20px 45px rgba(0,0,0,.5);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+  transition:transform .45s cubic-bezier(.25,1,.5,1), opacity .45s ease, border-color .3s ease, box-shadow .3s ease;
+  will-change:transform, opacity;
+}
+.cf-card.active{
+  border-color:var(--accent);
+  box-shadow:0 0 35px rgba(245,158,11,.35), 0 20px 45px rgba(0,0,0,.6);
+}
+.cf-badge-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.cf-issuer{font-family:'Share Tech Mono',monospace;font-size:.68rem;color:var(--accent);letter-spacing:2px;padding:.2rem .65rem;border-radius:999px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25)}
+.cf-icon{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-family:'Cinzel',serif;font-weight:800;font-size:.85rem;background:rgba(245,158,11,.15);color:var(--accent)}
+.cf-title{font-family:'Cinzel',serif;font-size:1.15rem;font-weight:700;line-height:1.35;margin:.8rem 0 .4rem;color:var(--text)}
+.cf-desc{font-size:.85rem;color:var(--muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cf-footer{display:flex;align-items:center;justify-content:space-between;margin-top:.8rem;padding-top:.7rem;border-top:1px solid rgba(243,232,255,.1)}
+.cf-tag{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--accent3);letter-spacing:1.5px}
+.cf-status{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--accent2)}
+
+.cf-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:25;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1px solid var(--gb);
+  background:rgba(30,16,53,.92);
+  color:var(--accent);
+  font-size:1.2rem;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  backdrop-filter:blur(10px);
+  transition:all .2s ease;
+}
+.cf-btn:hover{background:var(--accent);color:#1e1035;box-shadow:0 0 20px rgba(245,158,11,.4);transform:translateY(-50%) scale(1.1)}
+.cf-prev{left:clamp(-5px, 2vw, 15px)}
+.cf-next{right:clamp(-5px, 2vw, 15px)}
+
+.cf-controls{display:flex;flex-direction:column;align-items:center;gap:.75rem;margin-top:1.8rem}
+.cf-counter{font-family:'Share Tech Mono',monospace;font-size:.85rem;color:var(--accent);letter-spacing:2px}
+.cf-dots{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center;max-width:340px}
+.cf-dot{width:8px;height:8px;border-radius:50%;background:rgba(243,232,255,.2);cursor:pointer;transition:all .25s ease}
+.cf-dot.active{width:22px;border-radius:999px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.cf-dot.active{width:22px;border-radius:999px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
 
 .act-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .act-card{display:flex;align-items:center;gap:1rem;padding:1.25rem}
@@ -561,7 +614,7 @@ footer p+p{margin-top:.4rem;font-size:.62rem}
       <div class="stats-grid reveal">
         <div class="stat-card"><span class="stat-num">7.87</span><span class="stat-label">CGPA</span></div>
         <div class="stat-card"><span class="stat-num">90.83%</span><span class="stat-label">HSC SCORE</span></div>
-        <div class="stat-card"><span class="stat-num">2</span><span class="stat-label">PROJECTS</span></div>
+        <div class="stat-card"><span class="stat-num">4</span><span class="stat-label">PROJECTS</span></div>
         <div class="stat-card"><span class="stat-num">16+</span><span class="stat-label">CERTIFICATES</span></div>
       </div>
     </div>
@@ -713,6 +766,24 @@ footer p+p{margin-top:.4rem;font-size:.62rem}
           <span class="tpill">HTML5</span><span class="tpill">CSS3</span><span class="tpill">React (Vite)</span><span class="tpill">MongoDB</span>
         </div>
       </article>
+      <article class="proj-card reveal">
+        <div class="pnum">03</div>
+        <span class="ptag" style="color:var(--accent);background:rgba(29,78,216,.08);border-color:rgba(29,78,216,.28)">IoT | ELECTROMECHANICAL</span>
+        <h3 class="ptitle">Project-Shogi-Board</h3>
+        <p class="pdesc">A two-way real-time physical Shogi system that synchronizes piece movements between two remote boards. Combines move detection, wireless IoT communication, and automated electromechanical actuation to reproduce physical moves instantly across locations.</p>
+        <div class="ptech">
+          <span class="tpill">ESP32 / ESP8266</span><span class="tpill">IoT Wireless Sync</span><span class="tpill">Move Detection</span><span class="tpill">Electromechanical Control</span>
+        </div>
+      </article>
+      <article class="proj-card reveal">
+        <div class="pnum">04</div>
+        <span class="ptag" style="color:var(--accent2);background:rgba(5,150,105,.08);border-color:rgba(5,150,105,.28)">EMBEDDED SYSTEMS | AUTOMATION</span>
+        <h3 class="ptitle">Smart Energy & Environmental Telemetry</h3>
+        <p class="pdesc">An intelligent IoT automation platform for real-time environmental monitoring and automated power management. Integrates multi-sensor telemetry, safety threshold alerts, and cloud dashboards for remote industrial or home automation control.</p>
+        <div class="ptech">
+          <span class="tpill">ESP32</span><span class="tpill">Embedded C++</span><span class="tpill">Sensors Array</span><span class="tpill">MQTT Protocol</span><span class="tpill">Cloud Telemetry</span>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -720,13 +791,18 @@ footer p+p{margin-top:.4rem;font-size:.62rem}
 <section id="certs-section">
   <div class="container">
     <div class="section-header reveal">
-      <span class="section-tag"></span>
+      <span class="section-tag">ACHIEVEMENTS</span>
       <h2 class="section-title">Certifications</h2>
       <div class="section-line"></div>
-      <p class="section-note">HOVER NODES TO EXPLORE</p>
     </div>
-    <div class="globe-wrap reveal">
-      <canvas id="certGlobe" aria-label="Certification globe visualization"></canvas>
+    <div class="coverflow-wrap reveal">
+      <button class="cf-btn cf-prev" id="cfPrev" aria-label="Previous Certificate">&larr;</button>
+      <div class="cf-stage" id="cfStage"></div>
+      <button class="cf-btn cf-next" id="cfNext" aria-label="Next Certificate">&rarr;</button>
+    </div>
+    <div class="cf-controls reveal">
+      <div class="cf-counter"><span id="cfActiveNum">01</span> / 16</div>
+      <div class="cf-dots" id="cfDots"></div>
     </div>
   </div>
 </section>
@@ -1043,213 +1119,197 @@ function drawCosmos(ts = 0){
   scheduleCosmos();
 }
 
-const certs = [
-  {label:'Coursera',title:'Front-End Development',color:'#f59e0b'},
-  {label:'Coursera',title:'Version Control',color:'#ef4444'},
-  {label:'Coursera',title:'Project Management',color:'#f97316'},
-  {label:'Coursera',title:'WordPress Website',color:'#10b981'},
-  {label:'NPTEL',title:'Design Thinking',color:'#eab308'},
-  {label:'NPTEL',title:'Intro to IoT',color:'#ec4899'},
-  {label:'Infosys',title:'Basics of Python',color:'#38bdf8'},
-  {label:'Future Skills Prime',title:'Digital 101',color:'#a855f7'},
-  {label:'Nasscom',title:'Acquiring Data',color:'#c084fc'},
-  {label:'Nasscom',title:'Data Processing & Viz',color:'#f43f5e'},
-  {label:'Nasscom',title:'STEM Fundamentals',color:'#60a5fa'},
-  {label:'HackerRank',title:'SQL (Intermediate)',color:'#34d399'},
-  {label:'CodeChef',title:'Time Complexity',color:'#fbbf24'},
-  {label:'CodeChef',title:'Practice Python',color:'#06b6d4'},
-  {label:'CodeChef',title:'Practice Java',color:'#f43f5e'},
-  {label:'CodeChef',title:'Learn SQL',color:'#10b981'}
+const certData = [
+  {issuer:'COURSERA', title:'Front-End Development', tag:'WEB DEV', status:'VERIFIED', icon:'FE', desc:'Specialized training in modern responsive web architecture, HTML5, CSS3, JavaScript, and React framework fundamentals.'},
+  {issuer:'COURSERA', title:'Version Control', tag:'DEV WORKFLOW', status:'VERIFIED', icon:'VC', desc:'Mastery of Git, GitHub repository management, branching strategies, code reviews, and collaborative team workflows.'},
+  {issuer:'COURSERA', title:'Project Management', tag:'AGILE & SCRUM', status:'VERIFIED', icon:'PM', desc:'Comprehensive project lifecycle planning, resource management, Agile methodologies, and strategic execution.'},
+  {issuer:'COURSERA', title:'WordPress Website', tag:'CMS & DEV', status:'VERIFIED', icon:'WP', desc:'Custom theme management, page building, site optimization, dynamic content architecture, and web publishing.'},
+  {issuer:'NPTEL', title:'Design Thinking', tag:'PROBLEM SOLVING', status:'VERIFIED', icon:'DT', desc:'Human-centered design principles, creative problem solving, prototyping, user testing, and iterative design methodology.'},
+  {issuer:'NPTEL', title:'Intro to IoT', tag:'EMBEDDED & SENSORS', status:'VERIFIED', icon:'IoT', desc:'Fundamental Internet of Things concepts, sensor networks, microcontrollers, wireless communication protocols, and edge compute.'},
+  {issuer:'INFOSYS', title:'Basics of Python', tag:'PROGRAMMING', status:'VERIFIED', icon:'PY', desc:'Core Python programming, data structures, object-oriented design, algorithmic thinking, and script automation.'},
+  {issuer:'FUTURE SKILLS', title:'Digital 101', tag:'EMERGING TECH', status:'VERIFIED', icon:'D1', desc:'Foundational insights into Cloud Computing, Artificial Intelligence, Big Data, and modern digital transformation.'},
+  {issuer:'NASSCOM', title:'Acquiring Data', tag:'DATA SCIENCE', status:'VERIFIED', icon:'AD', desc:'Techniques and methodology for data extraction, ingestion, web scraping, data cleaning, and structured datasets.'},
+  {issuer:'NASSCOM', title:'Data Processing & Viz', tag:'ANALYTICS', status:'VERIFIED', icon:'DV', desc:'Transforming raw data into actionable visual insights using analytical models, charts, and reporting dashboards.'},
+  {issuer:'NASSCOM', title:'STEM Fundamentals', tag:'CORE SCIENCE', status:'VERIFIED', icon:'ST', desc:'Fundamental principles in Science, Technology, Engineering, and Mathematics applied to real-world engineering tasks.'},
+  {issuer:'HACKERRANK', title:'SQL (Intermediate)', tag:'DATABASES', status:'VERIFIED', icon:'SQL', desc:'Complex relational database queries, joins, aggregations, subqueries, indexing, and data manipulation mastery.'},
+  {issuer:'CODECHEF', title:'Time Complexity', tag:'DSA & ALGORITHMS', status:'VERIFIED', icon:'TC', desc:'Algorithmic efficiency analysis, Big-O notation, space-time trade-offs, and optimization strategies.'},
+  {issuer:'CODECHEF', title:'Practice Python', tag:'ALGORITHMIC CODING', status:'VERIFIED', icon:'PY', desc:'Hands-on problem solving in Python, data structures implementation, and competitive programming challenges.'},
+  {issuer:'CODECHEF', title:'Practice Java', tag:'OBJECT-ORIENTED', status:'VERIFIED', icon:'JV', desc:'Java programming fundamentals, class hierarchies, OOP principles, exception handling, and algorithmic practice.'},
+  {issuer:'CODECHEF', title:'Learn SQL', tag:'RELATIONAL DB', status:'VERIFIED', icon:'DB', desc:'Relational database management concepts, schema design, DDL/DML execution, and data query construction.'}
 ];
-const globe = document.getElementById('certGlobe');
-const globeCtx = globe.getContext('2d');
-const certTip = document.getElementById('certTip');
-let globeSize = 0;
-let globeDpr = 1;
-let globeRotationX = .4;
-let globeRotationY = 0;
-let globeFrame = 0;
-let globeTimer = 0;
-let globeVisible = false;
-let draggingGlobe = false;
-let dragX = 0;
-let dragY = 0;
-let globeNodes = [];
 
-function fibSphere(total){
-  const points = [];
-  const gold = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < total; i++) {
-    const y = 1 - (i / Math.max(total - 1, 1)) * 2;
-    const r = Math.sqrt(1 - y * y);
-    const theta = gold * i;
-    points.push({x:Math.cos(theta) * r, y, z:Math.sin(theta) * r});
-  }
-  return points;
+let cfActiveIndex = 0;
+const cfStage = document.getElementById('cfStage');
+const cfDots = document.getElementById('cfDots');
+const cfActiveNum = document.getElementById('cfActiveNum');
+const cfPrev = document.getElementById('cfPrev');
+const cfNext = document.getElementById('cfNext');
+let cfCards = [];
+
+function initCoverFlow(){
+  if (!cfStage) return;
+  cfStage.innerHTML = '';
+  cfDots.innerHTML = '';
+  cfCards = [];
+
+  certData.forEach((item, index) => {
+    const card = document.createElement('div');
+    card.className = 'cf-card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `${item.title} by ${item.issuer}`);
+    card.innerHTML = `
+      <div>
+        <div class="cf-badge-row">
+          <span class="cf-issuer">${item.issuer}</span>
+          <div class="cf-icon">${item.icon}</div>
+        </div>
+        <h3 class="cf-title">${item.title}</h3>
+        <p class="cf-desc">${item.desc}</p>
+      </div>
+      <div class="cf-footer">
+        <span class="cf-tag">${item.tag}</span>
+        <span class="cf-status">&#x2713; ${item.status}</span>
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      if (cfActiveIndex !== index) {
+        cfActiveIndex = index;
+        updateCoverFlow();
+      }
+    });
+
+    cfStage.appendChild(card);
+    cfCards.push(card);
+
+    const dot = document.createElement('div');
+    dot.className = 'cf-dot';
+    dot.setAttribute('aria-label', `Go to certificate ${index + 1}`);
+    dot.addEventListener('click', () => {
+      cfActiveIndex = index;
+      updateCoverFlow();
+    });
+    cfDots.appendChild(dot);
+  });
+
+  updateCoverFlow();
 }
-const spherePoints = fibSphere(certs.length);
 
-function resizeGlobe(){
-  const wrap = globe.parentElement;
-  globeSize = Math.max(260, Math.min(600, wrap.clientWidth || 600));
-  globeDpr = Math.min(window.devicePixelRatio || 1, finePointer ? 1.6 : 1.15);
-  globe.width = Math.round(globeSize * globeDpr);
-  globe.height = Math.round(globeSize * globeDpr);
-  globeCtx.setTransform(globeDpr,0,0,globeDpr,0,0);
-}
+function updateCoverFlow(){
+  const total = certData.length;
+  if (total === 0) return;
 
-function projectPoint(point){
-  const c1 = Math.cos(globeRotationX);
-  const s1 = Math.sin(globeRotationX);
-  const y1 = point.y * c1 - point.z * s1;
-  const z1 = point.y * s1 + point.z * c1;
-  const c2 = Math.cos(globeRotationY);
-  const s2 = Math.sin(globeRotationY);
-  const x2 = point.x * c2 + z1 * s2;
-  const z2 = -point.x * s2 + z1 * c2;
-  const radius = globeSize * .31;
-  return {x:x2 * radius + globeSize / 2, y:y1 * radius + globeSize / 2, z:z2};
-}
+  if (cfActiveIndex < 0) cfActiveIndex = total - 1;
+  if (cfActiveIndex >= total) cfActiveIndex = 0;
 
-function scheduleGlobe(){
-  if (prefersReduced || document.hidden || !globeVisible || globeTimer) return;
-  globeTimer = window.setTimeout(() => {
-    globeTimer = 0;
-    globeFrame = requestAnimationFrame(drawGlobe);
-  }, finePointer ? 56 : 90);
-}
+  const isSmallScreen = window.innerWidth < 640;
+  const xOffset = isSmallScreen ? 140 : 210;
+  const xOffset2 = isSmallScreen ? 240 : 370;
 
-function drawGlobe(){
-  globeCtx.clearRect(0,0,globeSize,globeSize);
-  const cx = globeSize / 2;
-  const cy = globeSize / 2;
-  const radius = globeSize * .31;
+  cfCards.forEach((card, i) => {
+    let diff = i - cfActiveIndex;
 
-  const glow = globeCtx.createRadialGradient(cx,cy,radius * .45,cx,cy,radius * 1.45);
-  glow.addColorStop(0,'rgba(245,158,11,.08)');
-  glow.addColorStop(1,'transparent');
-  globeCtx.fillStyle = glow;
-  globeCtx.fillRect(0,0,globeSize,globeSize);
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
 
-  globeCtx.strokeStyle = 'rgba(245,158,11,.16)';
-  globeCtx.lineWidth = 1;
-  globeCtx.beginPath();
-  globeCtx.arc(cx, cy, radius, 0, Math.PI * 2);
-  globeCtx.stroke();
-
-  for (let i = 1; i <= 3; i++) {
-    globeCtx.beginPath();
-    globeCtx.ellipse(cx, cy, radius, radius * (i / 4), 0, 0, Math.PI * 2);
-    globeCtx.strokeStyle = 'rgba(245,158,11,.09)';
-    globeCtx.stroke();
-  }
-
-  if (!prefersReduced) {
-    globeRotationY += draggingGlobe ? .0015 : (finePointer ? .006 : .0035);
-    globeRotationX += draggingGlobe ? 0 : .00045;
-  }
-
-  globeNodes = spherePoints.map((point, index) => {
-    const projected = projectPoint(point);
-    return {...projected, ...certs[index], index};
-  }).sort((a,b) => a.z - b.z);
-
-  for (const node of globeNodes) {
-    const visible = node.z > -.2;
-    const alpha = visible ? .28 + .72 * ((node.z + 1) / 2) : .08;
-    const scale = visible ? .65 + .5 * ((node.z + 1) / 2) : .45;
-    const r = 7 * scale;
-
-    globeCtx.globalAlpha = alpha;
-    globeCtx.fillStyle = node.color;
-    globeCtx.beginPath();
-    globeCtx.arc(node.x, node.y, r, 0, Math.PI * 2);
-    globeCtx.fill();
-    globeCtx.strokeStyle = node.color;
-    globeCtx.lineWidth = 1.4;
-    globeCtx.stroke();
-
-    if (node.z > .12) {
-      globeCtx.font = `bold ${Math.max(8, Math.round(9.5 * scale))}px "Cinzel", serif`;
-      globeCtx.fillStyle = '#f3e8ff';
-      globeCtx.textAlign = 'center';
-      globeCtx.fillText(node.title, node.x, node.y + r + 12 * scale);
-      globeCtx.font = `${Math.max(7, Math.round(7.5 * scale))}px "Share Tech Mono", monospace`;
-      globeCtx.fillStyle = node.color;
-      globeCtx.fillText(node.label, node.x, node.y + r + 22 * scale);
+    if (diff === 0) {
+      card.style.transform = `translate3d(0, 0, 0) rotateY(0deg) scale(1)`;
+      card.style.opacity = '1';
+      card.style.zIndex = '12';
+      card.style.pointerEvents = 'auto';
+      card.classList.add('active');
+    } else if (diff === -1) {
+      card.style.transform = `translate3d(-${xOffset}px, 0, -110px) rotateY(26deg) scale(0.86)`;
+      card.style.opacity = '0.82';
+      card.style.zIndex = '8';
+      card.style.pointerEvents = 'auto';
+      card.classList.remove('active');
+    } else if (diff === 1) {
+      card.style.transform = `translate3d(${xOffset}px, 0, -110px) rotateY(-26deg) scale(0.86)`;
+      card.style.opacity = '0.82';
+      card.style.zIndex = '8';
+      card.style.pointerEvents = 'auto';
+      card.classList.remove('active');
+    } else if (diff === -2) {
+      card.style.transform = `translate3d(-${xOffset2}px, 0, -230px) rotateY(42deg) scale(0.7)`;
+      card.style.opacity = '0.4';
+      card.style.zIndex = '4';
+      card.style.pointerEvents = 'auto';
+      card.classList.remove('active');
+    } else if (diff === 2) {
+      card.style.transform = `translate3d(${xOffset2}px, 0, -230px) rotateY(-42deg) scale(0.7)`;
+      card.style.opacity = '0.4';
+      card.style.zIndex = '4';
+      card.style.pointerEvents = 'auto';
+      card.classList.remove('active');
+    } else {
+      card.style.transform = `translate3d(${diff > 0 ? 500 : -500}px, 0, -350px) scale(0.5)`;
+      card.style.opacity = '0';
+      card.style.zIndex = '1';
+      card.style.pointerEvents = 'none';
+      card.classList.remove('active');
     }
-    globeCtx.globalAlpha = 1;
-  }
+  });
 
-  globeFrame = 0;
-  scheduleGlobe();
+  const dots = cfDots.querySelectorAll('.cf-dot');
+  dots.forEach((dot, i) => {
+    if (i === cfActiveIndex) dot.classList.add('active');
+    else dot.classList.remove('active');
+  });
+
+  if (cfActiveNum) {
+    cfActiveNum.textContent = (cfActiveIndex + 1).toString().padStart(2, '0');
+  }
 }
 
-function requestGlobeDraw(){
-  if (!globeFrame) globeFrame = requestAnimationFrame(drawGlobe);
+if (cfPrev) {
+  cfPrev.addEventListener('click', () => {
+    cfActiveIndex--;
+    updateCoverFlow();
+  });
+}
+if (cfNext) {
+  cfNext.addEventListener('click', () => {
+    cfActiveIndex++;
+    updateCoverFlow();
+  });
 }
 
-function updateCertTip(event){
-  if (!finePointer || !certTip) return;
-  const rect = globe.getBoundingClientRect();
-  const x = event.clientX - rect.left;
-  const y = event.clientY - rect.top;
-  const hit = globeNodes.find(node => node.z > -.05 && Math.hypot(node.x - x, node.y - y) < 22);
-
-  if (!hit) {
-    certTip.style.display = 'none';
-    return;
-  }
-
-  certTip.style.display = 'block';
-  certTip.style.left = `${Math.min(event.clientX + 16, window.innerWidth - 250)}px`;
-  certTip.style.top = `${event.clientY + 14}px`;
-  certTip.innerHTML = `<span class="tip-label">${hit.label}</span>${hit.title}`;
-}
-
-globe.addEventListener('pointerdown', event => {
-  draggingGlobe = true;
-  dragX = event.clientX;
-  dragY = event.clientY;
-  globe.setPointerCapture(event.pointerId);
-  requestGlobeDraw();
-});
-
-globe.addEventListener('pointermove', event => {
-  if (draggingGlobe) {
-    globeRotationY += (event.clientX - dragX) * .012;
-    globeRotationX += (event.clientY - dragY) * .012;
-    dragX = event.clientX;
-    dragY = event.clientY;
-    requestGlobeDraw();
-  }
-  updateCertTip(event);
-}, {passive:true});
-
-globe.addEventListener('pointerup', event => {
-  draggingGlobe = false;
-  globe.releasePointerCapture(event.pointerId);
-  requestGlobeDraw();
-});
-
-globe.addEventListener('pointerleave', () => {
-  draggingGlobe = false;
-  if (certTip) certTip.style.display = 'none';
-});
-
-if ('IntersectionObserver' in window) {
-  const globeObserver = new IntersectionObserver(entries => {
-    globeVisible = entries[0].isIntersecting;
-    if (globeVisible) requestGlobeDraw();
-    else if (globeTimer) {
-      clearTimeout(globeTimer);
-      globeTimer = 0;
+let cfTouchStartX = 0;
+const cfWrap = document.querySelector('.coverflow-wrap');
+if (cfWrap) {
+  cfWrap.addEventListener('touchstart', e => {
+    cfTouchStartX = e.touches[0].clientX;
+  }, {passive:true});
+  cfWrap.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].clientX - cfTouchStartX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) cfActiveIndex--;
+      else cfActiveIndex++;
+      updateCoverFlow();
     }
-  }, {threshold:.12});
-  globeObserver.observe(globe);
-} else {
-  globeVisible = true;
+  }, {passive:true});
 }
+
+window.addEventListener('keydown', e => {
+  if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+  const certSec = document.getElementById('certs-section');
+  if (certSec) {
+    const rect = certSec.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      if (e.key === 'ArrowLeft') {
+        cfActiveIndex--;
+        updateCoverFlow();
+      } else if (e.key === 'ArrowRight') {
+        cfActiveIndex++;
+        updateCoverFlow();
+      }
+    }
+  }
+});
+
+initCoverFlow();
+window.addEventListener('resize', updateCoverFlow);
 
 const revealEls = document.querySelectorAll('.reveal');
 if (prefersReduced || !('IntersectionObserver' in window)) {
@@ -1267,7 +1327,7 @@ if (prefersReduced || !('IntersectionObserver' in window)) {
       });
       revealObserver.unobserve(entry.target);
     });
-  }, {threshold:.16, rootMargin:'0px 0px -8% 0px'});
+  }, {threshold:.02, rootMargin:'0px 0px 80px 0px'});
 
   revealEls.forEach(el => revealObserver.observe(el));
 }
@@ -1280,8 +1340,6 @@ function onResize(){
     resizeCosmos();
     lastCosmosFrame = 0;
     drawCosmos(1000);
-    resizeGlobe();
-    requestGlobeDraw();
   });
 }
 
@@ -1290,23 +1348,16 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
     lastCosmosFrame = 0;
     drawCosmos(1000);
-    requestGlobeDraw();
   } else {
     if (cosmosTimer) {
       clearTimeout(cosmosTimer);
       cosmosTimer = 0;
     }
-    if (globeTimer) {
-      clearTimeout(globeTimer);
-      globeTimer = 0;
-    }
   }
 });
 
 resizeCosmos();
-resizeGlobe();
 drawCosmos(1000);
-requestGlobeDraw();
 </script>
 </body>
 </html>
